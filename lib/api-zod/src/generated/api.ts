@@ -14,3 +14,19 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns the list of available AI models
+ * @summary List available models
+ */
+export const ListModelsResponse = zod.object({
+  object: zod.string(),
+  data: zod.array(
+    zod.object({
+      id: zod.string(),
+      object: zod.string(),
+      created: zod.number(),
+      owned_by: zod.string(),
+    }),
+  ),
+});

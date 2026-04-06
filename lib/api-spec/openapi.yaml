@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: proxy
+    description: AI proxy operations
 paths:
   /healthz:
     get:
@@ -24,7 +26,32 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /v1/models:
+    get:
+      operationId: listModels
+      tags: [proxy]
+      summary: List available models
+      description: Returns the list of available AI models
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of models
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelList"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
   schemas:
     HealthStatus:
       type: object
@@ -33,4 +60,46 @@ components:
           type: string
       required:
         - status
-
+    ModelObject:
+      type: object
+      properties:
+        id:
+          type: string
+        object:
+          type: string
+        created:
+          type: number
+        owned_by:
+          type: string
+      required:
+        - id
+        - object
+        - created
+        - owned_by
+    ModelList:
+      type: object
+      properties:
+        object:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelObject"
+      required:
+        - object
+        - data
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            message:
+              type: string
+            type:
+              type: string
+          required:
+            - message
+            - type
+      required:
+        - error

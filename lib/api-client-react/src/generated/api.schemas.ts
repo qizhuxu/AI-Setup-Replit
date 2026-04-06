@@ -8,3 +8,24 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ModelObject {
+  id: string;
+  object: string;
+  created: number;
+  owned_by: string;
+}
+
+export interface ModelList {
+  object: string;
+  data: ModelObject[];
+}
+
+export type ErrorResponseError = {
+  message: string;
+  type: string;
+};
+
+export interface ErrorResponse {
+  error: ErrorResponseError;
+}
